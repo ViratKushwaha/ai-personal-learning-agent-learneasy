@@ -1,0 +1,20 @@
+<div *ngIf="loading" class="loading-overlay">
+  <mat-spinner diameter="50"></mat-spinner>
+</div>
+
+<ng-container *ngIf="!loading">
+  <app-navigation-header *ngIf="isAuthenticated()" (toggle)="toggleSidenav()" (logout)="logout()"
+    [title]="title"></app-navigation-header>
+  <mat-sidenav-container *ngIf="isAuthenticated()" class="sidenav-container">
+    <mat-sidenav #sidenav mode="side" class="sidenav">
+      <app-sidenav></app-sidenav>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="sidenav-content">
+      <div class="content-wrapper">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+  <router-outlet *ngIf="!isAuthenticated()"></router-outlet>
+</ng-container>

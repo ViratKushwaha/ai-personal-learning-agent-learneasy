@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-app
+  template:
+    metadata:
+      labels:
+        app: agent-app
+    spec:
+      containers:
+      - name: agent-app
+        image: ai-personal-learning-agent:latest
+        imagePullPolicy: Never # Use local image for dev
+        ports:
+        - containerPort: 8080
+        env:
+        - name: SPRING_DATASOURCE_URL
+          value: "jdbc:postgresql://postgres:5432/agentdb"
+        - name: MILVUS_HOST
+          value: "milvus"
+        - name: GOOGLE_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: agent-secrets
+              key: google-api-key
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-app
+spec:
+  selector:
+    app: agent-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: LoadBalancer

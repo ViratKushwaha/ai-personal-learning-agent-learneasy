@@ -1,0 +1,100 @@
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+body {
+  margin: 0;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+/* Angular Material overrides */
+.mat-toolbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.mat-sidenav-container {
+  background-color: #fafafa;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+
+  &:hover {
+    background: #555;
+  }
+}
+
+/* Material card adjustments */
+mat-card {
+  border-radius: 4px;
+}
+
+/* Button styles */
+button[mat-raised-button] {
+  text-transform: none;
+}
+
+/* Table styles */
+table {
+  width: 100%;
+}
+
+/* Form styles */
+mat-form-field {
+  width: 100%;
+}
+
+/* Typography */
+h1, h2, h3 {
+  color: #333;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.8rem;
+}
+
+p {
+  line-height: 1.6;
+  color: #666;
+}
+
+/* Links */
+a {
+  color: #1976d2;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
